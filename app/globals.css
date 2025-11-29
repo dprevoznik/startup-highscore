@@ -1,0 +1,186 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* 8-bit arcade theme - dark mode by default */
+  --background: oklch(0.13 0.02 260);
+  --foreground: oklch(0.95 0.02 110);
+  --card: oklch(0.18 0.02 260);
+  --card-foreground: oklch(0.95 0.02 110);
+  --popover: oklch(0.18 0.02 260);
+  --popover-foreground: oklch(0.95 0.02 110);
+  --primary: oklch(0.75 0.2 145);
+  --primary-foreground: oklch(0.13 0.02 260);
+  --secondary: oklch(0.55 0.25 300);
+  --secondary-foreground: oklch(0.95 0.02 110);
+  --muted: oklch(0.25 0.02 260);
+  --muted-foreground: oklch(0.65 0.02 110);
+  --accent: oklch(0.7 0.25 50);
+  --accent-foreground: oklch(0.13 0.02 260);
+  --destructive: oklch(0.6 0.25 25);
+  --destructive-foreground: oklch(0.95 0.02 110);
+  --border: oklch(0.4 0.15 145);
+  --input: oklch(0.25 0.02 260);
+  --ring: oklch(0.75 0.2 145);
+  --radius: 0;
+
+  /* Custom 8-bit colors */
+  --neon-green: oklch(0.8 0.3 145);
+  --neon-pink: oklch(0.7 0.25 330);
+  --neon-blue: oklch(0.6 0.2 250);
+  --neon-yellow: oklch(0.9 0.2 100);
+  --gold: oklch(0.8 0.15 85);
+  --silver: oklch(0.75 0.02 260);
+  --bronze: oklch(0.6 0.1 55);
+}
+
+.dark {
+  --background: oklch(0.13 0.02 260);
+  --foreground: oklch(0.95 0.02 110);
+  --card: oklch(0.18 0.02 260);
+  --card-foreground: oklch(0.95 0.02 110);
+  --popover: oklch(0.18 0.02 260);
+  --popover-foreground: oklch(0.95 0.02 110);
+  --primary: oklch(0.75 0.2 145);
+  --primary-foreground: oklch(0.13 0.02 260);
+  --secondary: oklch(0.55 0.25 300);
+  --secondary-foreground: oklch(0.95 0.02 110);
+  --muted: oklch(0.25 0.02 260);
+  --muted-foreground: oklch(0.65 0.02 110);
+  --accent: oklch(0.7 0.25 50);
+  --accent-foreground: oklch(0.13 0.02 260);
+  --destructive: oklch(0.6 0.25 25);
+  --destructive-foreground: oklch(0.95 0.02 110);
+  --border: oklch(0.4 0.15 145);
+  --input: oklch(0.25 0.02 260);
+  --ring: oklch(0.75 0.2 145);
+}
+
+@theme inline {
+  --font-sans: "Press Start 2P", system-ui, sans-serif;
+  --font-mono: "Press Start 2P", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Press Start 2P", system-ui, sans-serif;
+    image-rendering: pixelated;
+  }
+}
+
+/* Retro font class */
+.retro {
+  font-family: "Press Start 2P", system-ui, sans-serif;
+  line-height: 1.8;
+  letter-spacing: 0.5px;
+}
+
+/* Scanline effect overlay */
+.scanlines::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.1) 0px,
+    rgba(0, 0, 0, 0.1) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Pixel border utility */
+.pixel-border {
+  box-shadow:
+    inset -4px -4px 0 0 var(--muted),
+    inset 4px 4px 0 0 var(--border);
+}
+
+/* Glow effect for scores */
+.glow-green {
+  text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green);
+}
+
+.glow-pink {
+  text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
+}
+
+/* Rank colors */
+.rank-gold {
+  color: var(--gold);
+  text-shadow: 0 0 8px var(--gold);
+}
+
+.rank-silver {
+  color: var(--silver);
+  text-shadow: 0 0 8px var(--silver);
+}
+
+.rank-bronze {
+  color: var(--bronze);
+  text-shadow: 0 0 8px var(--bronze);
+}
+
+/* Blinking cursor animation */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Press animation for buttons */
+@keyframes press {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2px); }
+}
+
+/* Loading animation */
+@keyframes pixel-spin {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(90deg); }
+  50% { transform: rotate(180deg); }
+  75% { transform: rotate(270deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.pixel-spin {
+  animation: pixel-spin 0.5s steps(4) infinite;
+}
